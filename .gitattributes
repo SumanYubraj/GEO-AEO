@@ -1,0 +1,19 @@
+# GitHub Linguist — make the language breakdown explicit rather than heuristic.
+# Expected result: Python ~53% (BACKEND) / TypeScript ~46% (FRONTEND).
+
+# Lockfile: machine-generated, not authored source. Excluding it also collapses
+# it by default in pull-request diffs.
+FRONTEND/package-lock.json  linguist-generated=true
+
+# Build output, should it ever be committed by accident.
+FRONTEND/dist/**            linguist-generated=true
+
+# Docs shouldn't sway the language bar (Markdown is "prose" and already
+# excluded by default, but stating it keeps the intent obvious).
+*.md                        linguist-documentation=true
+
+# Shell helper is tooling, not product source.
+run.sh                      linguist-vendored=true
+
+# Normalise line endings so the repo is consistent across machines.
+* text=auto eol=lf
