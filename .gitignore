@@ -44,6 +44,7 @@ citation_judge_sample.csv
 # Claude Code config and project-local skills — developer tooling, not product
 # source.
 .claude/
+/home/auriga/Documents/Auriga/MarketingTeam/Probelm 3/.claude
 
 # ── Internal documents ───────────────────────────────────────────────────────
 # PRD, architecture notes and implementation planning stay internal.
