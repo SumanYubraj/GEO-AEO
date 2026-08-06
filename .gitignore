@@ -1,0 +1,60 @@
+# ── Secrets ──────────────────────────────────────────────────────────────────
+# BACKEND/.env holds a live OPENROUTER_API_KEY and JWT_SECRET. Never commit it.
+# BACKEND/.env.example is the safe template and IS tracked.
+.env
+.env.*
+!.env.example
+
+# ── Databases ────────────────────────────────────────────────────────────────
+# airpulse.db contains real user emails, password hashes, raw AI responses and
+# cached third-party page text. It is local state, not source.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.db.bak-*
+
+# ── Python ───────────────────────────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Node / frontend ──────────────────────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ── Generated artefacts ──────────────────────────────────────────────────────
+graphify-out/
+*.log
+
+# Audit exports produced at runtime
+geo_audit_*.pdf
+geo_audit_*.xlsx
+citation_judge_sample.csv
+
+# ── Local tooling ────────────────────────────────────────────────────────────
+# Claude Code config and project-local skills — developer tooling, not product
+# source.
+.claude/
+
+# ── Internal documents ───────────────────────────────────────────────────────
+# PRD, architecture notes and implementation planning stay internal.
+DOCUMENTS/
+
+# ── Editors / OS ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json
+
+

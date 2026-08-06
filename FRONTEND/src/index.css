@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #1a56db;
+  --color-accent: #d97706;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+}
+
+/* tabular figures for all numeric data (design system §1.2) */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-family: theme("fontFamily.mono");
+}
+
+/* shared form field style */
+.input-field {
+  @apply w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-ink placeholder-ink-muted
+         focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent;
+}
+
+/* ── Custom animations ── */
+@keyframes fade-in-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+@keyframes bounce-slow {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%       { transform: translate(-50%, 8px); }
+}
+
+.animate-fade-in-down  { animation: fade-in-down  0.7s ease both; }
+.animate-fade-in-up    { animation: fade-in-up    0.7s ease both; }
+.animate-fade-in       { animation: fade-in       0.8s ease both; }
+.animate-float         { animation: float         3s ease-in-out infinite; }
+.animate-pulse-slow    { animation: pulse-slow    4s ease-in-out infinite; }
+.animate-bounce-slow   { animation: bounce-slow   1.8s ease-in-out infinite; }
+
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-500 { animation-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
