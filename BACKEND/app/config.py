@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173"
     ENV: str = "dev"
 
+    # Comma-separated list of email domains allowed to self-register (e.g.
+    # "aurigait.com"). Empty (the default) means no restriction -- keep that
+    # for local dev. Set this in production so the public URL can't be used
+    # by strangers to spin up free accounts that burn OPENROUTER_API_KEY.
+    ALLOWED_SIGNUP_DOMAINS: str = ""
+
     # Account-level run quota (PRD: 30 analysis runs / month)
     MONTHLY_RUNS_LIMIT: int = 30
 
@@ -92,6 +98,10 @@ class Settings(BaseSettings):
     @property
     def cors_origins_list(self) -> list[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+
+    @property
+    def allowed_signup_domains_list(self) -> list[str]:
+        return [d.strip().lower().lstrip("@") for d in self.ALLOWED_SIGNUP_DOMAINS.split(",") if d.strip()]
 
 
 settings = Settings()

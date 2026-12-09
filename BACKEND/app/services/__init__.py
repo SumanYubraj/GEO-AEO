@@ -33,6 +33,16 @@ ARCHIVED = "archived"
 
 
 def register(session: Session, *, email: str, password: str, org_name: str) -> tuple[User, str]:
+    allowed_domains = settings.allowed_signup_domains_list
+    if allowed_domains:
+        domain = email.rsplit("@", 1)[-1].lower() if "@" in email else ""
+        if domain not in allowed_domains:
+            raise AppError(
+                403,
+                "SIGNUP_NOT_ALLOWED",
+                "Sign-up is restricted to approved email domains",
+                field="email",
+            )
     existing = session.exec(select(User).where(User.email == email)).first()
     if existing:
         raise AppError(409, "EMAIL_TAKEN", "An account with this email already exists", field="email")
