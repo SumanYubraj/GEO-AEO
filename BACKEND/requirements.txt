@@ -7,6 +7,10 @@ bcrypt==4.2.1
 python-multipart==0.0.17
 email-validator==2.2.0
 
+# Postgres driver for production (DATABASE_URL=postgresql+psycopg://...).
+# Harmless to install when running on local SQLite -- simply unused.
+psycopg[binary]==3.2.3
+
 # crawler
 httpx==0.28.1
 beautifulsoup4==4.15.0

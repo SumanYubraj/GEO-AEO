@@ -31,15 +31,26 @@ _LATE_COLUMNS: list[tuple[str, str, str]] = [
 
 
 def _add_missing_columns() -> None:
-    from sqlalchemy import text
+    # `PRAGMA table_info` is SQLite-only syntax; use SQLAlchemy's dialect-agnostic
+    # inspector instead so this also works against Postgres in production.
+    from sqlalchemy import inspect, text
+
+    inspector = inspect(engine)
+    existing_tables = set(inspector.get_table_names())
+    is_postgres = engine.dialect.name == "postgresql"
 
     with engine.begin() as conn:
         for table, column, coltype in _LATE_COLUMNS:
-            existing = {row[1] for row in conn.execute(text(f"PRAGMA table_info({table})"))}
-            if not existing:
+            if table not in existing_tables:
                 continue  # table doesn't exist yet -- create_all will have made it with the column
-            if column not in existing:
-                conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {coltype}"))
+            existing_columns = {col["name"] for col in inspector.get_columns(table)}
+            if column in existing_columns:
+                continue
+            # SQLite has no real boolean type and accepts 0/1 as a literal
+            # default; Postgres needs an actual boolean literal.
+            if is_postgres and coltype == "BOOLEAN DEFAULT 0":
+                coltype = "BOOLEAN DEFAULT FALSE"
+            conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {coltype}"))
 
 
 def get_session() -> Generator[Session, None, None]:
