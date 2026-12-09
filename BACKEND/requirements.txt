@@ -9,7 +9,7 @@ email-validator==2.2.0
 
 # Postgres driver for production (DATABASE_URL=postgresql+psycopg://...).
 # Harmless to install when running on local SQLite -- simply unused.
-psycopg[binary]==3.2.3
+psycopg[binary]==3.2.10
 
 # crawler
 httpx==0.28.1
