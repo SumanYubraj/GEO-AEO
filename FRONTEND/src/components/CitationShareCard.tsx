@@ -70,7 +70,7 @@ export default function CitationShareCard({ data }: { data: CitationShare }) {
           <div className="flex items-center gap-4 mb-2">
             <label className="flex items-center gap-1.5 text-[11px] text-ink-muted cursor-pointer">
               <input type="checkbox" checked={showCurrent} onChange={(e) => setShowCurrent(e.target.checked)}
-                     className="accent-[#1A56DB]" />
+                     className="accent-[#0A74E0]" />
               <span className="inline-block h-0.5 w-4 rounded bg-brand" aria-hidden /> Current period
             </label>
             <label className="flex items-center gap-1.5 text-[11px] text-ink-muted cursor-pointer">
@@ -93,7 +93,7 @@ export default function CitationShareCard({ data }: { data: CitationShare }) {
                   contentStyle={{ borderRadius: 8, border: "1px solid #E2E8F0", fontSize: 12 }}
                 />
                 {showCurrent && (
-                  <Line dataKey="current" name="Current" type="monotone" stroke="#1A56DB"
+                  <Line dataKey="current" name="Current" type="monotone" stroke="#0A74E0"
                         strokeWidth={2} dot={{ r: 2 }} connectNulls />
                 )}
                 {showPrevious && (

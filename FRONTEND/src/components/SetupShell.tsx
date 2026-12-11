@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import AurigaLogo from "./ui/AurigaLogo";
 
 const STEPS = ["Brand", "Competitors", "Topics", "First run"];
 
@@ -13,8 +14,8 @@ export default function SetupShell({ step, title, subtitle, children }: Props) {
   return (
     <div className="min-h-screen bg-canvas flex flex-col items-center justify-start pt-12 px-4 pb-16">
       {/* Wordmark */}
-      <div className="mb-8 text-center">
-        <span className="text-xl font-bold text-brand tracking-tight">Auriga GEO</span>
+      <div className="mb-8 flex justify-center">
+        <AurigaLogo height={26} />
       </div>
 
       {/* Step indicator */}

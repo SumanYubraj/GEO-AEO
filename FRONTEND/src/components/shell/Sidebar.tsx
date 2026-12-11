@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Sparkles, Globe, Settings, ChevronsLeft, ChevronsRight } from "lucide-react";
+import AurigaLogo from "../ui/AurigaLogo";
 
 // GEO Audit comes first: its "Re-run Audit" button is now the single trigger
 // for the whole product (crawl + authority + AI Visibility), so it's the
@@ -20,7 +21,9 @@ export default function Sidebar() {
         ${collapsed ? "w-16" : "w-56"}`}
     >
       <div className="h-14 flex items-center px-4 border-b border-gray-100">
-        {!collapsed && <span className="font-semibold text-ink text-sm">Auriga GEO</span>}
+        {collapsed
+          ? <img src="/favicon.svg" alt="Auriga GEO" className="h-6 w-6 mx-auto" />
+          : <AurigaLogo height={22} />}
       </div>
 
       <nav className="flex-1 py-3 space-y-0.5 px-2">

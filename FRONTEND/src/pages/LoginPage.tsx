@@ -2,6 +2,7 @@ import { FormEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { ApiError } from "../lib/api";
+import AurigaLogo from "../components/ui/AurigaLogo";
 
 type Mode = "login" | "register";
 
@@ -39,9 +40,9 @@ export default function LoginPage() {
     <div className="min-h-screen bg-canvas flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         {/* Logo / wordmark */}
-        <div className="mb-8 text-center">
-          <span className="text-2xl font-bold text-brand tracking-tight">Auriga GEO</span>
-          <p className="mt-1 text-xs text-ink-muted uppercase tracking-widest">GEO / AEO Platform</p>
+        <div className="mb-8 flex flex-col items-center text-center">
+          <AurigaLogo height={30} />
+          <p className="mt-2 text-xs text-ink-muted uppercase tracking-widest">GEO / AEO Platform</p>
         </div>
 
         <div className="bg-surface rounded-card shadow-card p-8">

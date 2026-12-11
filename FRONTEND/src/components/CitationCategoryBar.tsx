@@ -3,7 +3,7 @@ import { CATEGORY_LABEL } from "../lib/citationStyles";
 
 // PRD § Citation Categories colours.
 const CATEGORY_FILL: Record<CitationCategory, string> = {
-  earned: "#1A56DB",
+  earned: "#0088FE",
   social: "#0E7490",
   owned: "#166534",
   competitor: "#991B1B",
@@ -69,7 +69,7 @@ export default function CitationCategoryBar({
                     checked={on}
                     disabled={disabled}
                     onChange={() => toggle(c.category)}
-                    className="accent-[#1A56DB]"
+                    className="accent-[#0A74E0]"
                   />
                   <span
                     className="h-2.5 w-2.5 rounded-sm"

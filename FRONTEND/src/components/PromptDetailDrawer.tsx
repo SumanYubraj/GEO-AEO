@@ -199,7 +199,7 @@ export default function PromptDetailDrawer({ promptId, onClose }: { promptId: st
                           formatter={(v: number) => [`${v}%`, "Visibility"]}
                           contentStyle={{ borderRadius: 8, border: "1px solid #E2E8F0", fontSize: 11 }}
                         />
-                        <Line dataKey="value" type="monotone" stroke="#1A56DB" strokeWidth={2} dot={{ r: 2 }} />
+                        <Line dataKey="value" type="monotone" stroke="#0A74E0" strokeWidth={2} dot={{ r: 2 }} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -219,7 +219,7 @@ export default function PromptDetailDrawer({ promptId, onClose }: { promptId: st
                         formatter={(v: number) => [`${v}%`, "Mention rate"]}
                         contentStyle={{ borderRadius: 8, border: "1px solid #E2E8F0", fontSize: 11 }}
                       />
-                      <Bar dataKey="mentionRate" fill="#1A56DB" barSize={26} radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="mentionRate" fill="#0A74E0" barSize={26} radius={[3, 3, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

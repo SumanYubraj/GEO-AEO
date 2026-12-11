@@ -32,7 +32,7 @@ export const sevDot: Record<string, string> = {
 // colour alone fails for colour-blind readers (WCAG "color-not-only", and the
 // PRD's own risk register raises the same point for the heat map).
 export const SERIES_COLORS = [
-  "#1A56DB", "#D97706", "#0E7490", "#7C3AED", "#BE185D", "#166534",
+  "#0088FE", "#FF8C00", "#06B6D4", "#7C3AED", "#BE185D", "#00A86B",
 ];
 
 export const SERIES_DASH = ["", "6 3", "2 3", "8 3 2 3", "4 2", "10 4"];
@@ -45,9 +45,9 @@ export const seriesDash = (i: number): string => SERIES_DASH[i % SERIES_DASH.len
 // in HSL. White has no meaningful hue, so the lower half holds the sky hue and
 // ramps saturation instead; that keeps the low end neutral without a grey cast.
 const STOPS = [
-  { t: 0, h: 199, s: 0, l: 100 },
-  { t: 0.5, h: 199, s: 95, l: 86 },
-  { t: 1, h: 221, s: 79, l: 48 },
+  { t: 0, h: 208, s: 0, l: 100 },
+  { t: 0.5, h: 208, s: 95, l: 86 },
+  { t: 1, h: 208, s: 100, l: 50 },
 ];
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
